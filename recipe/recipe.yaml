@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: 2026.09.01
+  version: "2027.01.01"
   summary: "English Dictionaries Project (AOO+Mozilla+others)"
   # see https://github.com/conda-forge/hunspell-feedstock/issues/12
   # hunspell <1.7.5 used the legacy `PREFIX/share/hunspell_dictionaries`
@@ -30,7 +30,7 @@ recipe:
 
 source:
   url: https://github.com/marcoagpinto/aoo-mozilla-en-dict/archive/${{ version }}.tar.gz
-  sha256: 68349bfc36a17bddb16f8fde63fa10f5cf82f1e6c7b21393d3389e303cf2d97d
+  sha256: 8039d5c43fb6ab458181d61e547ec8de76e675d5cd1d6d7c2f9bf5e07b28c32e
 
 build:
   number: 0
@@ -52,7 +52,7 @@ outputs:
         - ${{ pin_subpackage("aoo-mozilla-en-dict-us", exact=True) }}
         - ${{ pin_subpackage("aoo-mozilla-en-dict-za", exact=True) }}
     tests:
-      - requirements: { run: [hunspell, pytest] }
+      - requirements: {run: [hunspell, pytest]}
         script:
           env:
             CF_EN_LOCALES: en_AU en_CA ${{ gb_locales }} en_GB-oxendict en_US en_ZA
@@ -69,8 +69,8 @@ outputs:
     requirements: {run_constraints: ["${{ hunspell_min }}"]}
     tests:
       - package_contents: {strict: true, files: ["${{ share_stem }}/en_AU.{dic,aff}"]}
-      - requirements: { run: [hunspell, pytest] }
-        script: { file: test_hunspell.py }
+      - requirements: {run: [hunspell, pytest]}
+        script: {file: test_hunspell.py}
     about:
       summary: "${{ summary }}: ${{ en_au }}"
 
@@ -82,8 +82,8 @@ outputs:
     requirements: {run_constraints: ["${{ hunspell_min }}"]}
     tests:
       - package_contents: {strict: true, files: ["${{ share_stem }}/en_CA.{dic,aff}"]}
-      - requirements: { run: [hunspell, pytest] }
-        script: { file: test_hunspell.py }
+      - requirements: {run: [hunspell, pytest]}
+        script: {file: test_hunspell.py}
     about:
       summary: "${{ summary }}: ${{ en_ca }}"
 
@@ -99,7 +99,7 @@ outputs:
     requirements: {run_constraints: ["${{ hunspell_min }}"]}
     tests:
       - package_contents: {strict: true, files: ["${{ share_stem }}/en?GB.{dic,aff}"]}
-      - requirements: { run: [hunspell, pytest] }
+      - requirements: {run: [hunspell, pytest]}
         script:
           env:
             CF_EN_LOCALES: ${{ gb_locales }}
@@ -115,8 +115,8 @@ outputs:
     requirements: {run_constraints: ["${{ hunspell_min }}"]}
     tests:
       - package_contents: {strict: true, files: ["${{ share_stem }}/en_GB-oxendict.{dic,aff}"]}
-      - requirements: { run: [hunspell, pytest] }
-        script: { file: test_hunspell.py }
+      - requirements: {run: [hunspell, pytest]}
+        script: {file: test_hunspell.py}
     about:
       summary: "${{ summary }}: ${{ en_gb_oxendict }}"
 
@@ -128,8 +128,8 @@ outputs:
     requirements: {run_constraints: ["${{ hunspell_min }}"]}
     tests:
       - package_contents: {strict: true, files: ["${{ share_stem }}/en_US.{dic,aff}"]}
-      - requirements: { run: [hunspell, pytest] }
-        script: { file: test_hunspell.py }
+      - requirements: {run: [hunspell, pytest]}
+        script: {file: test_hunspell.py}
     about:
       summary: "${{ summary }}: ${{ en_us }}"
 
@@ -141,8 +141,8 @@ outputs:
     requirements: {run_constraints: ["${{ hunspell_min }}"]}
     tests:
       - package_contents: {strict: true, files: ["${{ share_stem }}/en_ZA.{dic,aff}"]}
-      - requirements: { run: [hunspell, pytest] }
-        script: { file: test_hunspell.py }
+      - requirements: {run: [hunspell, pytest]}
+        script: {file: test_hunspell.py}
     about:
       summary: "${{ summary }}: ${{ en_za }}"
 
